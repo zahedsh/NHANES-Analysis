@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_cycleanalysis",
+  "source_file": "CycleAnalysis.sas",
+  "source_blob_sha": "4b079bfa566836c34da37eea768c677a8740758e",
+  "source_commit": "8536b8c40cce90e17ba71f2cf09411957f8a33e7",
+  "notes": "Pre/post-vaccine comparison (2005 vs 2015 cycles) with SURVEYFREQ, SURVEYLOGISTIC and SURVEYREG as written. The XPORT libnames are replaced by small made-up tables built in autoexec.sas (16 rows per cycle). The script text is the original with its XPORT libname block removed."
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_birthcohadj",
+  "source_file": "BirthCohAdj.sas",
+  "source_blob_sha": "e8151e214b48b14d0e8e923a2d81a89e2fe0ff70",
+  "source_commit": "8536b8c40cce90e17ba71f2cf09411957f8a33e7",
+  "notes": "Six NHANES cycles (2005-2016) merged into PrevAll, then SURVEYFREQ, SURVEYLOGISTIC and SURVEYREG as written. The XPORT libnames are replaced by small made-up tables built in autoexec.sas (16 rows per cycle). The script text is the original with its XPORT libname block removed."
+}

@@ -1,0 +1,428 @@
+                                                   The Jenner System             08:22 Wednesday, December 9, 2026     1
+
+
+                                                The SURVEYFREQ Procedure
+
+  Data Summary
+
+  Number of Strata             8
+  Number of Clusters          16
+  Number of Observations      32
+  Sum of Weights          243000
+
+  Table of AGEGRP by HPV1618
+  Controlling for AGE=Young PrePost=Post
+
+                                        Std Err             Std Err
+                             Weighted    of Wgt                  of
+AGEGRP  HPV1618  Frequency  Frequency      Freq   Percent   Percent
+-------------------------------------------------------------------
+18-20   0                3      22500     13048   23.9362   13.8272
+        1                1       6500      6500    6.9149    7.3684
+        Total            4      29000     14577   30.8511   16.3548
+21-23   0                2      16500      2500   17.5532    1.8761
+        1                1       5500      5500    5.8511    6.1761
+        Total            3      22000      6042   23.4043    7.2255
+24-26   0                3      24500     14431   26.0638   15.3902
+        1                2      18500     13124   19.6809   12.3412
+        Total            5      43000     16688   45.7447   14.7699
+Total   0                8      63500      4272   67.5532    2.4148
+        1                4      30500      4610   32.4468    2.4148
+        Total           12      94000      8307  100.0000
+-------------------------------------------------------------------
+  Frequency Missing = 8
+
+  Wald Chi-Square Test
+
+  Chi-Square   0.2046
+
+  F Value      0.1023
+  Num DF            2
+  Den DF            8
+  Pr > F       0.9039
+
+  Adj F Value  0.0895
+  Num DF            2
+  Den DF            7
+  Pr > Adj F   0.9154
+
+  Sample Size = 12
+
+  Table of AGEGRP by HPV1618
+  Controlling for AGE=Young PrePost=Pre
+
+                                        Std Err             Std Err
+                             Weighted    of Wgt                  of
+AGEGRP  HPV1618  Frequency  Frequency      Freq   Percent   Percent
+-------------------------------------------------------------------
+18-20   0                2      14500     10308   15.4255   11.8873
+        1                2      14500     10308   15.4255   10.6150
+        Total            4      29000     14577   30.8511   16.3548
+21-23   0                1       5500      5500    5.8511    6.1761
+        1                2      16500      2500   17.5532    1.8761
+        Total            3      22000      6042   23.4043    7.2255
+24-26   0                3      28500     16500   30.3191   15.2061
+        1                2      14500     10404   15.4255   11.3537
+        Total            5      43000     16688   45.7447   14.7699
+Total   0                6      48500      5025   51.5957    1.6281
+        1                6      45500      3775   48.4043    1.6281
+        Total           12      94000      8307  100.0000
+-------------------------------------------------------------------
+  Frequency Missing = 8
+
+  Wald Chi-Square Test
+
+  Chi-Square   7.8577
+
+  F Value      3.9288
+  Num DF            2
+  Den DF            8
+  Pr > F       0.0648
+
+  Adj F Value  3.4377
+  Num DF            2
+  Den DF            7
+  Pr > Adj F   0.0912
+
+  Sample Size = 12
+
+
+                                                   The Jenner System             08:22 Wednesday, December 9, 2026     2
+
+                                              The SURVEYLOGISTIC Procedure
+                                                   Model Information
+
+                                   Data Set                   WORK.PREVALL                     
+                                   Response Variable          HPV1618                          
+                                   Number of Response Levels  2                                
+                                   Stratum Variable           SDMVSTRA                         
+                                   Number of Strata           8                                
+                                   Cluster Variable           SDMVPSU                          
+                                   Number of Clusters         14                               
+                                   Weight Variable            NEWWT                            
+                                   Model                      Binary Logit                     
+                                   Optimization Technique     Fisher's Scoring                 
+                                   Variance Adjustment        Degrees of Freedom (DF)          
+
+                                         Number of Observations Read        32
+                                         Number of Observations Used        20
+                                         Sum of Weights Read            243000
+                                         Sum of Weights Used            158000
+
+                                                    Response Profile                   
+
+                                 Ordered Value  HPV1618   Total Frequency  Total Weight
+                                 -------------  --------  ---------------  ------------
+                                             1  0                      11     89000.000
+                                             2  1                       9     69000.000
+
+                                          Probability modeled is HPV1618='1'.
+
+                                                Class Level Information             
+
+                                                              Design Variables
+                                   Class     Value                                  
+                                   --------  ---------  --------  --------  --------
+                                   RACEETH   Black             1         0         0
+                                             Hispanic          0         1         0
+                                             OtherRace         0         0         1
+                                             White            -1        -1        -1
+                                   CouBirth  Else              1                    
+                                             US               -1                    
+                                   PrePost   Post              1                    
+                                             Pre              -1                    
+                                   SEXPART   0-1              -1        -1          
+                                             2-5               1         0          
+                                             >=6               0         1          
+                                   NDOSE     0                -1                    
+                                             >=1               1                    
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC            216498.059                198724.424
+                                  SC             216508.029                198834.098
+                                  -2 Log L       216496.059                198702.424
+
+                                         Testing Global Null Hypothesis: BETA=0         
+
+                                Test               F Value    Num DF    Den DF    Pr > F
+                                ----------------  --------  --------  --------  --------
+                                Likelihood Ratio      0.10      2.88     17.28    0.9530
+                                Score                 0.24         6         1    0.9150
+                                Wald                  0.08         6         1    0.9874
+
+              NOTE: Second-order Rao-Scott design correction 1.0834 applied to the likelihood ratio test.
+
+                                              Type 3 Analysis of Effects            
+
+                                   Effect      F Value    Num DF    Den DF    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   RACEETH        1.02         3         4    0.4706
+                                   CouBirth       0.21         1         6    0.6632
+                                   PrePost        0.21         1         6    0.6644
+                                   SEXPART        0.13         2         5    0.8804
+                                   AgeSexDeb      0.09         1         6    0.7763
+                                   RIDAGEYR       0.04         1         6    0.8400
+                                   NDOSE          0.04         1         6    0.8391
+
+                                        Analysis of Maximum Likelihood Estimates             
+
+                           Parameter             Estimate  Standard Error   t Value  Pr > |t|
+                           ---------  ---------  --------  --------------  --------  --------
+                           Intercept               3.9818         15.6817      0.25    0.8080
+                           RACEETH    Black        0.3686          1.5237      0.24    0.8169
+                           RACEETH    Hispanic     0.3561          1.5813      0.23    0.8293
+                           RACEETH    OtherRace   -0.8328          1.1556     -0.72    0.4983
+                           CouBirth   Else        -0.3149          0.6878     -0.46    0.6632
+                           PrePost    Post        -0.5723          1.2548     -0.46    0.6644
+                           SEXPART    2-5          0.3707          1.1372      0.33    0.7555
+                           SEXPART    >=6         -0.0327          3.4272     -0.01    0.9927
+                           AgeSexDeb              -0.0722          0.2428     -0.30    0.7763
+                           RIDAGEYR               -0.1346          0.6381     -0.21    0.8400
+                           NDOSE      >=1          0.3082          1.4534      0.21    0.8391
+
+                                   NOTE: The degrees of freedom for the t tests is 6.
+
+                                                 Odds Ratio Estimates                       
+
+                                                                       95% Confidence Limits
+                           Effect                      Point Estimate                       
+                           --------------------------  --------------  ----------  ---------
+                           RACEETH Black vs White               1.298      <0.001   >999.999
+                           RACEETH Hispanic vs White            1.281      <0.001   >999.999
+                           RACEETH OtherRace vs White           0.390       0.014     10.987
+                           CouBirth Else vs US                  0.533       0.018     15.427
+                           PrePost Post vs Pre                  0.318      <0.001    147.841
+                           SEXPART 2-5 vs 0-1                   2.031       0.014    286.141
+                           SEXPART >=6 vs 0-1                   1.357      <0.001   >999.999
+                           AgeSexDeb                            0.930       0.514      1.685
+                           RIDAGEYR                             0.874       0.183      4.165
+                           NDOSE >=1 vs 0                       1.852       0.002   >999.999
+
+                         NOTE: The degrees of freedom in computing the confidence limits is 6.
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      64.6  Somers' D     0.303
+                             Percent Discordant      34.3  Gamma         0.306
+                             Percent Tied             1.0  Tau-a         0.158
+                             Pairs                     99  c             0.652
+
+                                                     Domain Summary                      
+
+                                           Domain  Number of Observations  Sum of Weights
+                               ------------------  ----------------------  --------------
+                               PrePostEligble=YES                      20       158000.00
+
+Domain Analysis for domain PrePostEligble=YES
+
+                                     Number of Observations Read                 32
+                                     Number of Observations Used                 20
+                                     Number of Observations in Domain            20
+                                     Number of Observations Not in Domain         0
+                                     Sum of Weights Read                     243000
+                                     Sum of Weights Used                     158000
+                                     Sum of Weights in Domain                158000
+
+                                                    Response Profile                   
+
+                                 Ordered Value  HPV1618   Total Frequency  Total Weight
+                                 -------------  --------  ---------------  ------------
+                                             1  0                      11     89000.000
+                                             2  1                       9     69000.000
+
+                                          Probability modeled is HPV1618='1'.
+
+                                                Class Level Information             
+
+                                                              Design Variables
+                                   Class     Value                                  
+                                   --------  ---------  --------  --------  --------
+                                   RACEETH   Black             1         0         0
+                                             Hispanic          0         1         0
+                                             OtherRace         0         0         1
+                                             White            -1        -1        -1
+                                   CouBirth  Else              1                    
+                                             US               -1                    
+                                   PrePost   Post              1                    
+                                             Pre              -1                    
+                                   SEXPART   0-1              -1        -1          
+                                             2-5               1         0          
+                                             >=6               0         1          
+                                   NDOSE     0                -1                    
+                                             >=1               1                    
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC            216498.059                198724.424
+                                  SC             216508.029                198834.098
+                                  -2 Log L       216496.059                198702.424
+
+                                         Testing Global Null Hypothesis: BETA=0         
+
+                                Test               F Value    Num DF    Den DF    Pr > F
+                                ----------------  --------  --------  --------  --------
+                                Likelihood Ratio      0.10      2.88     17.28    0.9530
+                                Score                 0.24         6         1    0.9150
+                                Wald                  0.08         6         1    0.9874
+
+              NOTE: Second-order Rao-Scott design correction 1.0834 applied to the likelihood ratio test.
+
+                                              Type 3 Analysis of Effects            
+
+                                   Effect      F Value    Num DF    Den DF    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   RACEETH        1.02         3         4    0.4706
+                                   CouBirth       0.21         1         6    0.6632
+                                   PrePost        0.21         1         6    0.6644
+                                   SEXPART        0.13         2         5    0.8804
+                                   AgeSexDeb      0.09         1         6    0.7763
+                                   RIDAGEYR       0.04         1         6    0.8400
+                                   NDOSE          0.04         1         6    0.8391
+
+                                        Analysis of Maximum Likelihood Estimates             
+
+                           Parameter             Estimate  Standard Error   t Value  Pr > |t|
+                           ---------  ---------  --------  --------------  --------  --------
+                           Intercept               3.9818         15.6817      0.25    0.8080
+                           RACEETH    Black        0.3686          1.5237      0.24    0.8169
+                           RACEETH    Hispanic     0.3561          1.5813      0.23    0.8293
+                           RACEETH    OtherRace   -0.8328          1.1556     -0.72    0.4983
+                           CouBirth   Else        -0.3149          0.6878     -0.46    0.6632
+                           PrePost    Post        -0.5723          1.2548     -0.46    0.6644
+                           SEXPART    2-5          0.3707          1.1372      0.33    0.7555
+                           SEXPART    >=6         -0.0327          3.4272     -0.01    0.9927
+                           AgeSexDeb              -0.0722          0.2428     -0.30    0.7763
+                           RIDAGEYR               -0.1346          0.6381     -0.21    0.8400
+                           NDOSE      >=1          0.3082          1.4534      0.21    0.8391
+
+                                   NOTE: The degrees of freedom for the t tests is 6.
+
+                                                 Odds Ratio Estimates                       
+
+                                                                       95% Confidence Limits
+                           Effect                      Point Estimate                       
+                           --------------------------  --------------  ----------  ---------
+                           RACEETH Black vs White               1.298      <0.001   >999.999
+                           RACEETH Hispanic vs White            1.281      <0.001   >999.999
+                           RACEETH OtherRace vs White           0.390       0.014     10.987
+                           CouBirth Else vs US                  0.533       0.018     15.427
+                           PrePost Post vs Pre                  0.318      <0.001    147.841
+                           SEXPART 2-5 vs 0-1                   2.031       0.014    286.141
+                           SEXPART >=6 vs 0-1                   1.357      <0.001   >999.999
+                           AgeSexDeb                            0.930       0.514      1.685
+                           RIDAGEYR                             0.874       0.183      4.165
+                           NDOSE >=1 vs 0                       1.852       0.002   >999.999
+
+                         NOTE: The degrees of freedom in computing the confidence limits is 6.
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      64.6  Somers' D     0.303
+                             Percent Discordant      34.3  Gamma         0.306
+                             Percent Tied             1.0  Tau-a         0.158
+                             Pairs                     99  c             0.652
+
+
+                                                   The Jenner System             08:22 Wednesday, December 9, 2026     3
+
+
+                                                The SURVEYREG Procedure
+
+                                 Regression Analysis for Dependent Variable pred_probs
+
+                                                     Data Summary             
+
+                                         Number of Observations             20
+                                         Sum of Weights               158000.0
+                                         Weighted Mean of pred_probs   0.43671
+                                         Weighted Sum of pred_probs    69000.0
+
+                                                     Design Summary           
+
+                                          Number of Strata                   8
+                                          Number of Strata Collapsed         2
+                                          Number of Clusters                14
+
+                                                     Fit Statistics     
+
+                                                R-Square          0.1016
+                                                Root MSE          0.1587
+                                                Denominator DF         7
+
+                                                Class Level Information      
+
+                                           CLASS Variable    Levels  Values  
+                                           --------------  --------  --------
+                                           PrePost                2  Post Pre
+
+                                                Tests of Model Effects         
+
+                                        Effect       Num DF   F Value    Pr > F
+                                        ---------  --------  --------  --------
+                                        Model             1      1.17    0.3156
+                                        Intercept         1    183.37    <.0001
+                                        PrePost           1      1.17    0.3156
+
+                             Note: The denominator degrees of freedom for the F tests is 7.
+
+                                              PrePost Least Squares Means                               
+
+                                    Standard                                                            
+                PrePost   Estimate     Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+                --------  --------  --------  --------  --------  --------  --------  --------  --------
+                Post        0.3861   0.05067         7      7.62    0.0001      0.05    0.2663    0.5059
+                Pre         0.4873   0.06246         7      7.80    0.0001      0.05    0.3396    0.6350
+
+                                       Differences of PrePost Least Squares Means                            
+
+                                         Standard                                                            
+           PrePost   _PrePost  Estimate     Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+           --------  --------  --------  --------  --------  --------  --------  --------  --------  --------
+           Pre       Post        0.1013   0.09369         7      1.08    0.3156      0.05   -0.1203    0.3228
+
+
+                                                   SEXPARTDomain=0-1
+                                   Domain Regression Analysis for Variable pred_probs
+
+    Note: The regression in the domain SEXPARTDomain=0-1 was not performed: Not enough observations for regression.
+
+
+                                                   SEXPARTDomain=2-5
+                                   Domain Regression Analysis for Variable pred_probs
+
+                                                     Domain Summary                
+
+                                     Number of Observations                      20
+                                     Number of Observations in Domain            10
+                                     Number of Observations Not in Domain        10
+                                     Sum of Weights in Domain               76000.0
+                                     Weighted Mean of pred_probs            0.50000
+                                     Weighted Sum of pred_probs             38000.0
+
+
+                                                   SEXPARTDomain=>=6
+                                   Domain Regression Analysis for Variable pred_probs
+
+                                                     Domain Summary                
+
+                                     Number of Observations                      20
+                                     Number of Observations in Domain             8
+                                     Number of Observations Not in Domain        12
+                                     Sum of Weights in Domain               69000.0
+                                     Weighted Mean of pred_probs            0.35507
+                                     Weighted Sum of pred_probs             24500.0
+
+

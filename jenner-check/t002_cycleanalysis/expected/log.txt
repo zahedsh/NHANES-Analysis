@@ -1,0 +1,340 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in NHANES tables (small, deterministic, made up) so the script's own steps can run */
+4          %macro mock(sfx=, ltr=, c=, bornvar=, bornmax=, sxvar=, imqa=, imqb=, immlib=IMQ);
+5            libname CXHPV&sfx "%sysfunc(pathname(work))";
+6            libname CXDEM&sfx "%sysfunc(pathname(work))";
+7            libname &immlib.&sfx "%sysfunc(pathname(work))";
+8            libname CXSXQ&sfx "%sysfunc(pathname(work))";
+9            data CXHPV&sfx..HPVSWR_&ltr;
+10             do i=1 to 16;
+11               SEQN=&c*100+i;
+12               LBDR16 = ifn(mod(i*5+&c,3)=0,1,2);
+13               LBDR18 = ifn(mod(i+&c,7)=0,1,2);
+14               output;
+15             end;
+16             drop i;
+17           run;
+18           data CXDEM&sfx..DEMO_&ltr;
+19             do i=1 to 16;
+20               SEQN=&c*100+i;
+21               RIDAGEYR = 18 + mod(i*7,13);
+22               RIAGENDR = ifn(mod(i,5)=0,1,2);
+23               RIDRETH1 = 1 + mod(i*3,5);
+24               &bornvar = 1 + mod(i,&bornmax);
+25               WTMEC2YR = 10000 + 1000*mod(i*7,11);
+26               SDMVPSU = 1 + mod(floor((i-1)/4),2);
+27               SDMVSTRA = (&c-1)*4 + mod(i-1,4) + 1;
+28               output;
+29             end;
+30             drop i;
+31           run;
+32           data &immlib.&sfx..IMQ_&ltr;
+33             do i=1 to 16;
+34               SEQN=&c*100+i;
+35               &imqa = ifn(mod(i,3)=0,2,1);
+36               &imqb = 1 + mod(i,3);
+37               output;
+38             end;
+39             drop i;
+40           run;
+41           data CXSXQ&sfx..SXQ_&ltr;
+42             do i=1 to 16;
+43               SEQN=&c*100+i;
+44               &sxvar = mod(i*5,9);
+45               SXD031 = 14 + mod(i*3,7);
+46               output;
+47             end;
+48             drop i;
+49           run;
+50         %mend mock;
+51         %mock(sfx=05, ltr=D, c=1, bornvar=DMDBORN,  bornmax=3, sxvar=SXQ101, imqa=IMQ040, imqb=IMQ045);
+NOTE: Library CXHPV05 assigned path=/tmp/work/r_21f7b8f6022a47e19aaaadf7a07c2c43/work/f7bf70a0-6dcb-4588-b9a2-bd7a171ccda0.
+NOTE: Library CXDEM05 assigned path=/tmp/work/r_21f7b8f6022a47e19aaaadf7a07c2c43/work/f7bf70a0-6dcb-4588-b9a2-bd7a171ccda0.
+NOTE: Library IMQ05 assigned path=/tmp/work/r_21f7b8f6022a47e19aaaadf7a07c2c43/work/f7bf70a0-6dcb-4588-b9a2-bd7a171ccda0.
+NOTE: Library CXSXQ05 assigned path=/tmp/work/r_21f7b8f6022a47e19aaaadf7a07c2c43/work/f7bf70a0-6dcb-4588-b9a2-bd7a171ccda0.
+NOTE: DATA CXHPV05.HPVSWR_D
+
+
+NOTE: The data set CXHPV05.HPVSWR_D has 16 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA CXDEM05.DEMO_D
+
+
+NOTE: The data set CXDEM05.DEMO_D has 16 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA IMQ05.IMQ_D
+
+
+NOTE: The data set IMQ05.IMQ_D has 16 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA CXSXQ05.SXQ_D
+
+
+NOTE: The data set CXSXQ05.SXQ_D has 16 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52         %mock(sfx=15, ltr=I, c=2, bornvar=DMDBORN4, bornmax=2, sxvar=SXD101, imqa=IMQ060, imqb=IMQ100);
+NOTE: Library CXHPV15 assigned path=/tmp/work/r_21f7b8f6022a47e19aaaadf7a07c2c43/work/f7bf70a0-6dcb-4588-b9a2-bd7a171ccda0.
+NOTE: Library CXDEM15 assigned path=/tmp/work/r_21f7b8f6022a47e19aaaadf7a07c2c43/work/f7bf70a0-6dcb-4588-b9a2-bd7a171ccda0.
+NOTE: Library IMQ15 assigned path=/tmp/work/r_21f7b8f6022a47e19aaaadf7a07c2c43/work/f7bf70a0-6dcb-4588-b9a2-bd7a171ccda0.
+NOTE: Library CXSXQ15 assigned path=/tmp/work/r_21f7b8f6022a47e19aaaadf7a07c2c43/work/f7bf70a0-6dcb-4588-b9a2-bd7a171ccda0.
+NOTE: DATA CXHPV15.HPVSWR_I
+
+
+NOTE: The data set CXHPV15.HPVSWR_I has 16 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA CXDEM15.DEMO_I
+
+
+NOTE: The data set CXDEM15.DEMO_I has 16 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA IMQ15.IMQ_I
+
+
+NOTE: The data set IMQ15.IMQ_I has 16 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA CXSXQ15.SXQ_I
+
+
+NOTE: The data set CXSXQ15.SXQ_I has 16 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+53
+54
+55         /***********************************************************************************************************************************/
+56         /***********************************************************************************************************************************/
+57         /***********************************************************************************************************************************/
+58
+59
+60
+61         Data Prev05;
+62         merge CXHPV05.HPVSWR_D CXDEM05.DEMO_D IMQ05.IMQ_D CXSXQ05.SXQ_D;
+63         by SEQN;
+64
+65         *Immunization;
+66         /*
+67         IF IMQ040=1 THEN VACCINE="YES"; ELSE IF IMQ040=2 THEN VACCINE="NO";
+68         */
+69
+70
+71         length NDOSE $3;
+72         NDOSE="0";
+73
+74
+75         * Demographics;
+76         length CouBirth $4;
+77         length RACEETH $9;
+78         IF DMDBORN=1 THEN CouBirth="US"; ELSE IF DMDBORN=2 OR DMDBORN=3 THEN CouBirth="Else";
+79         IF RIDRETH1=1 OR RIDRETH1=2 THEN RACEETH="Hispanic"; ELSE IF RIDRETH1=3 THEN RACEETH="White"; ELSE IF RIDRETH1=4 THEN RACEETH="Black" ;ELSE IF RIDRETH1=5 THEN RACEETH="OtherRace";
+80
+81
+82         length PrePost $4;
+83         PrePost="Pre";
+84
+85
+86         * Sexual Behavior;
+87         length SEXPART $3;
+88         IF SXQ101=0 OR SXQ101=1 THEN SEXPART="0-1";
+89         IF 2 <= SXQ101 <= 5 THEN SEXPART="2-5";
+90         IF 6 <= SXQ101 <= 2000 THEN SEXPART=">=6";
+91
+92
+93
+94         Run;
+NOTE: DATA WORK.PREV05
+
+
+NOTE: There were 16 observations read from the data set CXHPV05.HPVSWR_D.
+NOTE: There were 16 observations read from the data set CXDEM05.DEMO_D.
+NOTE: There were 16 observations read from the data set IMQ05.IMQ_D.
+NOTE: There were 16 observations read from the data set CXSXQ05.SXQ_D.
+NOTE: The data set WORK.PREV05 has 16 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+95
+96         /***********************************************************************************************************************************/
+97         /***********************************************************************************************************************************/
+98
+99         /***********************************************************************************************************************************/
+100        /***********************************************************************************************************************************/
+101
+102        Data Prev15;
+103        merge CXHPV15.HPVSWR_I CXDEM15.DEMO_I IMQ15.IMQ_I CXSXQ15.SXQ_I;
+104        by SEQN;
+105
+106        * Immunization;
+107
+108        length NDOSE $3;
+109        IF IMQ060=1 THEN VACCINE="YES"; ELSE IF IMQ060=2 THEN VACCINE="NO";
+110        IF IMQ060=2 THEN NDOSE="0"; ELSE IF IMQ100=1 OR IMQ100=2 OR IMQ100=3 THEN NDOSE=">=1";
+111
+112
+113
+114        * Demographics;
+115        length CouBirth $4;
+116        length RACEETH $9;
+117        IF DMDBORN4=1 THEN CouBirth="US"; ELSE IF DMDBORN4=2 THEN CouBirth="Else";
+118        IF RIDRETH1=1 OR RIDRETH1=2 THEN RACEETH="Hispanic"; ELSE IF RIDRETH1=3 THEN RACEETH="White"; ELSE IF RIDRETH1=4 THEN RACEETH="Black";ELSE IF RIDRETH1=5 THEN RACEETH="OtherRace";
+119
+120
+121        length PrePost $4;
+122        PrePost="Post";
+123
+124
+125
+126        * Sexual Behavior;
+127        length SEXPART $3;
+128        IF SXD101=0 OR SXD101=1 THEN SEXPART="0-1";
+129        IF 2 <= SXD101 <=5 THEN SEXPART="2-5";
+130        IF 6 <= SXD101 <= 2000 THEN SEXPART=">=6";
+131
+132        Run;
+NOTE: DATA WORK.PREV15
+
+
+NOTE: There were 16 observations read from the data set CXHPV15.HPVSWR_I.
+NOTE: There were 16 observations read from the data set CXDEM15.DEMO_I.
+NOTE: There were 16 observations read from the data set IMQ15.IMQ_I.
+NOTE: There were 16 observations read from the data set CXSXQ15.SXQ_I.
+NOTE: The data set WORK.PREV15 has 16 observations and 20 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+133
+134        /***********************************************************************************************************************************/
+135        /***********************************************************************************************************************************/
+136
+137        /* For all */
+138        Data PrevAll;
+139        Set Prev05 Prev15;
+140        NEWWT=WTMEC2YR/2;
+141
+142        IF RIAGENDR=2 THEN SEX="female";
+143
+144        IF 18 <= RIDAGEYR <= 26 THEN AGE="Young";
+145
+146        * Age groups for SURVEY FREQ prevalence values (figures);
+147        IF 18 <= RIDAGEYR <= 20 THEN AGEGRP="18-20";
+148        IF 21 <= RIDAGEYR <= 23 THEN AGEGRP="21-23";
+149        IF 24 <= RIDAGEYR <= 26 THEN AGEGRP="24-26";
+150        IF 27 <= RIDAGEYR <= 29 THEN AGEGRP="27-29";
+151        IF 30 <= RIDAGEYR <= 32 THEN AGEGRP="30-32";
+152
+153        IF (PrePost="Pre" OR PrePost="Post") AND AGE="Young" AND SEX="female" THEN PrePostEligble="YES";
+154
+155
+156        IF SXD031 <= 76 THEN AgeSexDeb=SXD031;
+157
+158        /**combined HPV16 and 18**/
+159        /*
+160        IF LBDR16=1  Then HPV16=1; ELSE IF LBDR16=2 THEN HPV16=0; */
+161        IF LBDR16=1 OR LBDR18=1 THEN HPV1618=1; ELSE IF LBDR16=2 AND LBDR18=2 THEN HPV1618=0;
+162        Run;
+NOTE: DATA WORK.PREVALL
+
+
+NOTE: There were 16 observations read from the data set WORK.PREV05.
+NOTE: There were 16 observations read from the data set WORK.PREV15.
+NOTE: The data set WORK.PREVALL has 32 observations and 31 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+163
+164
+165        * variable RIDRETH1 was used for race/ethnicity ;
+166
+167
+168        PROC SURVEYFREQ DATA=PrevAll;
+169        CLUSTER SDMVPSU;
+170         STRATA SDMVSTRA;
+171        TABLES AGE*PrePost*AGEGRP*HPV1618/ WCHISQ;*row cl; *ROW CL WCHISQ;
+172        weight NEWWT;
+173        RUN;
+NOTE: PROC SURVEYFREQ data=WORK.PREVALL
+
+174
+175
+176
+177
+178        PROC SURVEYLOGISTIC DATA=PrevAll;
+179        CLUSTER SDMVPSU;
+180         STRATA SDMVSTRA;
+181         CLASS RACEETH (REF='White') CouBirth (REF='US') PrePost (REF="Pre") SEXPART (REF='0-1') NDOSE (REF='0');* AGEGRP (REF='18-20');
+182        MODEL HPV1618 (event='1') =  RACEETH CouBirth PrePost SEXPART AgeSexDeb RIDAGEYR NDOSE;* AGEGRP;
+183        output out=Adj_Analysis1618 lower=lcl upper=ucl p=pred_probs;
+184        DOMAIN PrePostEligble;
+185        weight NEWWT;
+186        RUN;
+NOTE: PROC SURVEYLOGISTIC data=WORK.PREVALL
+
+NOTE: PROC SURVEYLOGISTIC: Stratum 3 has only one primary sampling unit and is excluded from the variance estimation. Stratum 7 has only one primary sampling unit and is excluded from the variance estimation.
+NOTE: The data set WORK.ADJ_ANALYSIS1618 has 32 observations and 35 variables.
+187
+188
+189
+190        Data Modif_Adj_Analysis1618;
+191        Set Adj_Analysis1618;
+192
+193
+194        length DOSEDomain $3;
+195        IF PrePostEligble="YES" AND NDOSE="0" THEN DOSEDomain="0"; ELSE IF PrePostEligble="YES" AND NDOSE=">=1" THEN DOSEDomain=">=1";
+196
+197
+198        * for revision;
+199        length AgeGrpDomain $5;
+200        IF PrePostEligble="YES" AND AGEGRP="18-20" THEN AgeGrpDomain="18-20";
+201        IF PrePostEligble="YES" AND AGEGRP="21-23" THEN AgeGrpDomain="21-23";
+202        IF PrePostEligble="YES" AND AGEGRP="24-26" THEN AgeGrpDomain="24-26";
+203
+204
+205        length RACEDomain $9;
+206        IF PrePostEligble="YES" AND RACEETH="White" THEN RACEDomain="White"; IF PrePostEligble="YES" AND RACEETH="Black" THEN RACEDomain="Black";
+207        IF PrePostEligble="YES" AND RACEETH="Hispanic" THEN RACEDomain="Hispanic"; IF PrePostEligble="YES" AND RACEETH="OtherRace" THEN RACEDomain="OtherRace";
+208
+209        length SEXPARTDomain $3;
+210        IF PrePostEligble="YES" AND SEXPART="0-1" THEN SEXPARTDomain="0-1"; IF PrePostEligble="YES" AND SEXPART="2-5" THEN SEXPARTDomain="2-5"; IF PrePostEligble="YES" AND SEXPART=">=6" THEN SEXPARTDomain=">=6";
+211
+212        length CouBirthDomain $4;
+213        IF PrePostEligble="YES" AND CouBirth="US" THEN CouBirthDomain="US"; IF PrePostEligble="YES" AND CouBirth="Else" THEN CouBirthDomain="Else";
+214        RUN;
+NOTE: DATA WORK.MODIF_ADJ_ANALYSIS1618
+
+
+NOTE: There were 32 observations read from the data set WORK.ADJ_ANALYSIS1618.
+NOTE: The data set WORK.MODIF_ADJ_ANALYSIS1618 has 32 observations and 40 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+215
+216        PROC SURVEYREG DATA=Modif_Adj_Analysis1618;
+217        CLUSTER SDMVPSU;
+218         STRATA SDMVSTRA;
+219         CLASS PrePost;
+220        MODEL pred_probs=PrePost;
+221        DOMAIN SEXPARTDomain;   * By changing this each time we get results for every level of the variable;
+222        lsmeans PrePost / diff=control('Post') cl;
+223        weight NEWWT;
+224        RUN;
+NOTE: PROC SURVEYREG data=WORK.MODIF_ADJ_ANALYSIS1618
+
+NOTE: The regression in the domain SEXPARTDomain=0-1 was not performed: Not enough observations for regression.
+225
+226
+227
