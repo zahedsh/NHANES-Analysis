@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-09T08:22:45.896307Z",
+  "_captured_run_id": "r_21f7b8f6022a47e19aaaadf7a07c2c43",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.PREVALL has 32 observations and 31 variables.",
+    "NOTE: PROC SURVEYFREQ data=WORK.PREVALL",
+    "NOTE: PROC SURVEYLOGISTIC data=WORK.PREVALL",
+    "NOTE: PROC SURVEYREG data=WORK.MODIF_ADJ_ANALYSIS1618"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
